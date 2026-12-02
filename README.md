@@ -33,3 +33,9 @@ The [coursework report](docs/report.pdf) recorded a peak custom KNN accuracy of 
 ## Data and attribution
 
 The bundled arrays preserve the pixel values and labels of the MNIST PNG files in the original coursework archive, including its smaller benchmark subset. The main split contains 60,000 training images and 9,999 test images. See [data provenance and licensing](data/README.md).
+
+## Licensing
+
+The Python source and coursework materials are available for inspection and reference. All rights in the original materials are reserved to their respective rights holders. Reuse, modification, or redistribution beyond rights provided by applicable law or GitHub's Terms of Service requires permission from the applicable rights holder. [GitHub Terms of Service](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#5-license-grant-to-other-users)
+
+The bundled MNIST arrays and the example digit image follow their existing CC BY-SA 3.0 terms. [Data provenance and attribution](data/README.md)
