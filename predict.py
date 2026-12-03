@@ -65,16 +65,21 @@ def prepare_digit(image):
     return canvas
 
 
+def predict_digit(path, k=3):
+    image = prepare_digit(read_grayscale(path))
+    training, labels = load_split(FULL_DATASET, "train")
+    classifier = CustomKNNClassifier(k=k).fit(training, labels)
+    features = image.reshape(1, FEATURE_COUNT).astype(np.float32) / 255
+    return int(classifier.predict(features)[0])
+
+
 def main():
     parser = argparse.ArgumentParser(description="Recognize one handwritten digit in an image.")
     parser.add_argument("image", type=Path, help="Path to a PNG, JPEG, or another Pillow-readable image")
     parser.add_argument("--k", type=int, default=3, help="Number of neighbors (default: 3)")
     args = parser.parse_args()
     try:
-        image = prepare_digit(read_grayscale(args.image))
-        training, labels = load_split(FULL_DATASET, "train")
-        classifier = CustomKNNClassifier(k=args.k).fit(training, labels)
-        digit = classifier.predict(image.reshape(1, FEATURE_COUNT).astype(np.float32) / 255)[0]
+        digit = predict_digit(args.image, k=args.k)
     except (OSError, ValueError, Image.DecompressionBombError) as exc:
         parser.exit(2, f"Could not predict a digit: {exc}\n")
     print(f"Predicted digit: {digit}")
